@@ -1,0 +1,33 @@
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Build & Cache
+.next/
+.open-next/
+.wrangler/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Testing & Coverage
+coverage/
+playwright-report/
+test-results/
+
+# Local storage & logs
+uploads/
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

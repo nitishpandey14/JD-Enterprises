@@ -1,0 +1,41 @@
+{
+  "name": "jd-enterprises",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "npm@11.17.0",
+  "description": "JD Enterprises — Complete International Agricultural Export Business Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build --concurrency=1",
+    "build:packages": "npm run build --workspace=@jd/shared && npm run build --workspace=@jd/validators && npm run build --workspace=@jd/database && npm run build --workspace=@jd/ui && npm run build --workspace=@jd/api-client",
+    "build:all": "npm run build:packages && npm run build --workspace=@jd/backend && npm run build --workspace=@jd/frontend && npm run build --workspace=@jd/admin && npm run build --workspace=@jd/portal",
+    "typecheck": "turbo run typecheck",
+    "typecheck:all": "npm run typecheck --workspace=@jd/shared && npm run typecheck --workspace=@jd/validators && npm run typecheck --workspace=@jd/database && npm run typecheck --workspace=@jd/ui && npm run typecheck --workspace=@jd/api-client && npm run typecheck --workspace=@jd/backend && npm run typecheck --workspace=@jd/frontend && npm run typecheck --workspace=@jd/admin && npm run typecheck --workspace=@jd/portal",
+    "lint": "turbo run lint",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "db:seed": "npm run seed --workspace=@jd/database",
+    "db:indexes": "npm run indexes --workspace=@jd/database",
+    "admin:bootstrap": "npm run bootstrap:admin --workspace=@jd/database",
+    "admin:reset-password": "npm run reset:admin --workspace=@jd/database",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/supertest": "^6.0.2",
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.0.0",
+    "turbo": "^2.4.4",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

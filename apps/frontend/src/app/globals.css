@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --jd-rgb-blue: 40 125 184;
+  --jd-rgb-navy: 23 76 117;
+  --jd-rgb-sky: 120 185 234;
+  --jd-rgb-soft: 213 234 254;
+  --jd-rgb-ice: 234 245 255;
+  --jd-rgb-muted: 101 123 144;
+  --jd-rgb-border: 220 232 242;
+  --jd-rgb-bg: 255 255 255;
+  --jd-rgb-ink: 32 54 74;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--jd-rgb-bg, 255 255 255));
+  color: rgb(var(--jd-rgb-ink, 32 54 74));
+  font-family: var(
+    --jd-font-family,
+    'Plus Jakarta Sans',
+    Inter,
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif
+  );
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+@layer utilities {
+  .jd-glass-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(234, 245, 255, 0.72));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 20px 44px -14px rgba(23, 76, 117, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .jd-surface-grid {
+    background-image:
+      linear-gradient(to right, rgba(40, 125, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(40, 125, 184, 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .jd-3d-frame {
+    box-shadow:
+      0 30px 70px -18px rgba(23, 76, 117, 0.22),
+      0 10px 24px -8px rgba(40, 125, 184, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+}

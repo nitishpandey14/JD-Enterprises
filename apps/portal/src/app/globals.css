@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --jd-rgb-blue: 40 125 184;
+  --jd-rgb-navy: 23 76 117;
+  --jd-rgb-sky: 120 185 234;
+  --jd-rgb-soft: 213 234 254;
+  --jd-rgb-ice: 234 245 255;
+  --jd-rgb-muted: 101 123 144;
+  --jd-rgb-border: 220 232 242;
+  --jd-rgb-bg: 255 255 255;
+  --jd-rgb-ink: 32 54 74;
+}
+
+body {
+  background-color: #ffffff;
+  color: #20364a;
+  font-family:
+    'Plus Jakarta Sans',
+    Inter,
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+@layer utilities {
+  .jd-glass-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(234, 245, 255, 0.78));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #dce8f2;
+    box-shadow:
+      0 14px 32px -10px rgba(23, 76, 117, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+}

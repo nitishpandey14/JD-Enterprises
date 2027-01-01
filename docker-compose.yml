@@ -1,0 +1,87 @@
+services:
+  # Optional local MongoDB service for offline/local development.
+  # Start with: docker compose --profile local-db up -d
+  # Production & Atlas deployments connect via MONGODB_URI without requiring this container.
+  mongo:
+    image: mongo:7
+    container_name: jd-mongo
+    profiles: ["local-db"]
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: jd_enterprises
+    volumes:
+      - jd_mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    container_name: jd-backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env.example
+    environment:
+      NODE_ENV: development
+      BACKEND_PORT: 4000
+      MONGODB_URI: ${MONGODB_URI:-mongodb://mongo:27017/jd_enterprises}
+      CORS_ORIGINS: http://localhost:3000,http://localhost:3001,http://localhost:3002
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+      args:
+        APP_NAME: frontend
+        PORT: 3000
+    container_name: jd-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+    depends_on:
+      - backend
+
+  admin:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+      args:
+        APP_NAME: admin
+        PORT: 3001
+    container_name: jd-admin
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+    depends_on:
+      - backend
+
+  portal:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/web.Dockerfile
+      args:
+        APP_NAME: portal
+        PORT: 3002
+    container_name: jd-portal
+    restart: unless-stopped
+    ports:
+      - "3002:3002"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+    depends_on:
+      - backend
+
+volumes:
+  jd_mongo_data:
